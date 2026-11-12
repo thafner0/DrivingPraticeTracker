@@ -8,6 +8,7 @@
 import Foundation
 import Playgrounds
 
+@Observable
 class Learner: Identifiable, Codable {
     var id = UUID() // remove when SwiftData usage is implemented
     
@@ -28,7 +29,7 @@ class Learner: Identifiable, Codable {
         self.name = try container.decode(String.self, forKey: .name)
         self.drivingLicenseOrPermitNumber = try container.decode(String.self, forKey: .drivingLicenseOrPermitNumber)
         self.supervisorRequired = try container.decode(Bool.self, forKey: .supervisorRequired)
-        self.goal = try container.decode(Goal.self, forKey: .goal)
+        self.goal = try container.decode(Goal?.self, forKey: .goal)
     }
     
     func encode(to encoder: any Encoder) throws {
