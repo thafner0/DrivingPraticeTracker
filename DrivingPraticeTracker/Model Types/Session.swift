@@ -26,6 +26,7 @@ class Session: Identifiable, Codable {
     
     var car: Car?
     var learner: Learner?
+    var supervisor: Supervisor?
     
     enum DaylightCondition: Codable {
         case day
