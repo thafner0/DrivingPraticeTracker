@@ -13,4 +13,10 @@ class Supervisor: Identifiable, Codable {
     var drivingLicenseNumber: String
     
     var sessionsSupervised: [Session]?
+
+    init(name: String, drivingLicenseNumber: String, sessionsSupervised: [Session]? = nil) {
+        self.name = name
+        self.drivingLicenseNumber = drivingLicenseNumber
+        self.sessionsSupervised = sessionsSupervised
+    }
 }

@@ -25,6 +25,32 @@ class Car: Identifiable, Codable {
     
     var sessions: [Session]?
     
+    init(
+        name: String,
+        isArchived: Bool = false,
+        make: String,
+        model: String,
+        year: Int? = nil,
+        trimLevel: String,
+        odometerUnits: DistanceUnit,
+        registrationNumber: String,
+        maximumPassengerCapacity: Int? = nil,
+        maximumLoadedWeight: Measurement<UnitMass>? = nil,
+        sessions: [Session]? = nil
+    ) {
+        self.name = name
+        self.isArchived = isArchived
+        self.make = make
+        self.model = model
+        self.year = year
+        self.trimLevel = trimLevel
+        self.odometerUnits = odometerUnits
+        self.registrationNumber = registrationNumber
+        self.maximumPassengerCapacity = maximumPassengerCapacity
+        self.maximumLoadedWeight = maximumLoadedWeight
+        self.sessions = sessions
+    }
+
     enum DistanceUnit: Codable {
         case miles
         case kilometers
