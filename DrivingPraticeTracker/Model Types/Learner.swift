@@ -16,6 +16,8 @@ class Learner: Identifiable, Codable {
     var supervisorRequired = true
     var goal: Goal?
     
+    var sessions: [Session]?
+    
     enum CodingKeys: CodingKey {
         case name
         case drivingLicenseOrPermitNumber

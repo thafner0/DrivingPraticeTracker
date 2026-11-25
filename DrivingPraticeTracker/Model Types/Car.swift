@@ -23,6 +23,8 @@ class Car: Identifiable, Codable {
     var maximumPassengerCapacity: Int?
     var maximumLoadedWeight: Measurement<UnitMass>?
     
+    var sessions: [Session]?
+    
     enum DistanceUnit: Codable {
         case miles
         case kilometers
