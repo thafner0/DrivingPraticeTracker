@@ -8,14 +8,14 @@
 import SwiftUI
 
 struct Dashboard: View {
-    @State var username = "Trevor"
-    @State var goalTime: Double = 50 * 3600
-    @State var accruedTime: Double = 36 * 3600
+    @Bindable var currentLearner: Learner
     
     var body: some View {
         List {
-            Section {
-                DashboardProgressCell(username: $username, goalTime: $goalTime, accruedTime: $accruedTime)
+            if let goal = currentLearner.goal {
+                Section {
+                    DashboardProgressCell(username: currentLearner.name, goal: goal, accruedTime: currentLearner.accruedTime)
+                }
             }
             
             Section {
@@ -30,12 +30,12 @@ struct Dashboard: View {
                 }
             }
         }
-        .navigationTitle("\(username)'s Dashboard")
+        .navigationTitle("\(currentLearner.name)'s Dashboard")
     }
 }
 
 #Preview {
     NavigationStack {
-        Dashboard()
+        Dashboard(currentLearner: SampleData.learners[0])
     }
 }

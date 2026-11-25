@@ -18,6 +18,20 @@ class Learner: Identifiable, Codable {
     
     var sessions: [Session]?
     
+    // TODO: Change to Duration
+    var accruedTime: Int {
+        guard let sessions else {
+            return 0
+        }
+        let accruedTimeSeconds = sessions.reduce(0) { partialResult, nextSession in
+            guard let start = nextSession.start, let end = nextSession.end else {
+                return partialResult
+            }
+            return partialResult + start.distance(to: end)
+        }
+        return Int(accruedTimeSeconds / 3600)
+    }
+    
     enum CodingKeys: CodingKey {
         case name
         case drivingLicenseOrPermitNumber

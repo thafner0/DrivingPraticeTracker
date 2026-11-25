@@ -8,14 +8,14 @@
 import SwiftUI
 
 struct DashboardProgressCell: View {
-    @Binding var username: String
-    @Binding var goalTime: Double
-    @Binding var accruedTime: Double
+    let username: String
+    let goal: Goal
+    let accruedTime: Int
     
-    init(username: Binding<String>, goalTime: Binding<Double>, accruedTime: Binding<Double>) {
-        self._username = username
-        self._goalTime = goalTime
-        self._accruedTime = accruedTime
+    var goalTime: Double {
+        goal.components.reduce(0) { runningTotal, nextComponent in
+            runningTotal + Double(nextComponent.hours ?? 0)
+        }
     }
     
     private var completedDurationFormat = Duration.UnitsFormatStyle(allowedUnits: [.hours, .minutes], width: .wide)
@@ -27,14 +27,14 @@ struct DashboardProgressCell: View {
             
             Spacer()
             
-            Gauge(value: accruedTime, in: 0...goalTime) {
+            Gauge(value: Double(accruedTime), in: 0...goalTime) {
                 Text("Total Hours")
             } currentValueLabel: {
                 Text(Duration.seconds(accruedTime), format: completedDurationFormat)
             } minimumValueLabel: {
                 Text(Duration.seconds(0), format: boundsDurationFormat)
             } maximumValueLabel: {
-                Text(Duration.seconds(goalTime), format: boundsDurationFormat)
+                Text(Duration.seconds(goalTime * 3600), format: boundsDurationFormat)
             }
         }
     }
@@ -42,6 +42,6 @@ struct DashboardProgressCell: View {
 
 #Preview {
     List {
-        DashboardProgressCell(username: .constant("Trevor"), goalTime: .constant(50 * 3600), accruedTime: .constant(Double.random(in: 0...50) * 3600))
+        DashboardProgressCell(username: "Trevor", goal: SampleData.learners[1].goal!, accruedTime: Int.random(in: 0...50) * 3600)
     }
 }

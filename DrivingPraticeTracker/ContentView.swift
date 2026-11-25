@@ -12,7 +12,7 @@ struct ContentView: View {
         TabView {
             Tab("Dashboard", systemImage: "house.and.flag.fill") {
                 NavigationStack {
-                    Dashboard()
+                    Dashboard(currentLearner: SampleData.learners[0])
                 }
             }
         }
