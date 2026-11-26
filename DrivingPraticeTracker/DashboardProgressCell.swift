@@ -10,11 +10,11 @@ import SwiftUI
 struct DashboardProgressCell: View {
     let username: String
     let goal: Goal
-    let accruedTime: Int
+    let accruedTime: Duration
     
-    var goalTime: Double {
-        goal.components.reduce(0) { runningTotal, nextComponent in
-            runningTotal + Double(nextComponent.hours ?? 0)
+    var goalTime: Duration {
+        goal.components.reduce(.seconds(0)) { runningTotal, nextComponent in
+            runningTotal + (nextComponent.duration ?? .seconds(0))
         }
     }
     
@@ -27,14 +27,14 @@ struct DashboardProgressCell: View {
             
             Spacer()
             
-            Gauge(value: Double(accruedTime), in: 0...goalTime) {
+            Gauge(value: Double(accruedTime.attoseconds), in: 0...Double(goalTime.attoseconds)) {
                 Text("Total Hours")
             } currentValueLabel: {
-                Text(Duration.seconds(accruedTime), format: completedDurationFormat)
+                Text(accruedTime, format: completedDurationFormat)
             } minimumValueLabel: {
                 Text(Duration.seconds(0), format: boundsDurationFormat)
             } maximumValueLabel: {
-                Text(Duration.seconds(goalTime * 3600), format: boundsDurationFormat)
+                Text(goalTime, format: boundsDurationFormat)
             }
         }
     }
@@ -42,6 +42,6 @@ struct DashboardProgressCell: View {
 
 #Preview {
     List {
-        DashboardProgressCell(username: "Trevor", goal: SampleData.learners[1].goal!, accruedTime: Int.random(in: 0...50) * 3600)
+        DashboardProgressCell(username: "Trevor", goal: SampleData.learners[1].goal!, accruedTime:             Duration.seconds(Double.random(in: 0...50) * 3600))
     }
 }

@@ -16,18 +16,13 @@ class Learner: Identifiable, Codable {
     
     var sessions: [Session]?
     
-    // TODO: Change to Duration
-    var accruedTime: Int {
+    var accruedTime: Duration {
         guard let sessions else {
-            return 0
+            return .zero
         }
-        let accruedTimeSeconds = sessions.reduce(0) { partialResult, nextSession in
-            guard let start = nextSession.start, let end = nextSession.end else {
-                return partialResult
-            }
-            return partialResult + start.distance(to: end)
+        return sessions.reduce(Duration.zero) { partialResult, nextSession in
+            return partialResult + (nextSession.duration ?? .zero)
         }
-        return Int(accruedTimeSeconds / 3600)
     }
     
     init(name: String, drivingLicenseOrPermitNumber: String, supervisorRequired: Bool = true, goal: Goal?) {
@@ -44,7 +39,7 @@ struct Goal: Codable {
     
     struct Component: Codable {
         var conditions: [Condition] = Condition.allCases
-        var hours: Int?
+        var duration: Duration?
         var distance: Measurement<UnitLength>?
         
         enum Condition: String, Codable, CaseIterable {

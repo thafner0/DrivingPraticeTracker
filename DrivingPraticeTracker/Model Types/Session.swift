@@ -11,6 +11,12 @@ import Foundation
 class Session: Identifiable, Codable {
     var start: Date?
     var end: Date?
+    
+    var duration: Duration? {
+        guard let start, let end else { return nil }
+        return .seconds(start.distance(to: end))
+    }
+    
     var rawDrivenDistance: Measurement<UnitLength>?
     
     // Only if required to compute the converted driven distance without using formatters

@@ -15,8 +15,8 @@ enum SampleData {
                 name: "Jordan Lee",
                 drivingLicenseOrPermitNumber: "SAMPLE-L-001",
                 goal: Goal(components: [
-                    Goal.Component(conditions: [.day, .night], hours: 50),
-                    Goal.Component(conditions: [.night], hours: 10)
+                    Goal.Component(conditions: [.day, .night], duration: .seconds(50 * 3600)),
+                    Goal.Component(conditions: [.night], duration: .seconds(10 * 3600))
                 ])
             ),
             Learner(
@@ -27,10 +27,10 @@ enum SampleData {
                     components: [
                         Goal.Component(
                             conditions: [.day, .night],
-                            hours: 75,
+                            duration: .seconds(75 * 3600),
                             distance: Measurement(value: 1_500, unit: UnitLength.miles)
                         ),
-                        Goal.Component(conditions: [.night], hours: 25)
+                        Goal.Component(conditions: [.night], duration: .seconds(25 * 3600))
                     ]
                 )
             ),
