@@ -8,11 +8,13 @@
 import SwiftUI
 
 struct ContentView: View {
+    @State var currentLearner: Learner?
+    
     var body: some View {
         TabView {
             Tab("Dashboard", systemImage: "house.and.flag.fill") {
                 NavigationStack {
-                    Dashboard(currentLearner: SampleData.learners[0])
+                    Dashboard(currentLearner: $currentLearner)
                 }
             }
         }

@@ -8,11 +8,20 @@
 import SwiftUI
 
 struct Dashboard: View {
-    @Bindable var currentLearner: Learner
+    @Binding var currentLearner: Learner?
+    @State var manualChangeLearner = false
+    
+    private var navigationTitle: String {
+        if let currentLearner {
+            return "\(currentLearner.name)'s Dashboard"
+        } else {
+            return "Dashboard"
+        }
+    }
     
     var body: some View {
         List {
-            if let goal = currentLearner.goal {
+            if let currentLearner, let goal = currentLearner.goal {
                 Section {
                     DashboardProgressCell(username: currentLearner.name, goal: goal, accruedTime: currentLearner.accruedTime)
                 }
@@ -26,16 +35,21 @@ struct Dashboard: View {
             
             Section {
                 Button("Switch User", image: ImageResource(name: "person.2.front.selected", bundle: .main)) {
-                    // pop up menu or sheet to select new user
+                    manualChangeLearner = true
                 }
             }
         }
-        .navigationTitle("\(currentLearner.name)'s Dashboard")
+        .navigationTitle(navigationTitle)
+        .sheet(isPresented: Binding(get: { currentLearner == nil || manualChangeLearner}, set: { newValue in manualChangeLearner = newValue })) {
+            LearnerSelectionView(currentLearner: $currentLearner)
+        }
     }
 }
 
 #Preview {
+    @Previewable @State var learner = SampleData.learners.randomElement()
+    
     NavigationStack {
-        Dashboard(currentLearner: SampleData.learners[0])
+        Dashboard(currentLearner: $learner)
     }
 }

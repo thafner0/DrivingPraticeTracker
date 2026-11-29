@@ -8,7 +8,18 @@
 import Foundation
 
 @Observable
-class Learner: Identifiable, Codable {
+class Learner: Identifiable, Codable, Hashable {
+    static func == (lhs: borrowing Learner, rhs: borrowing Learner) -> Bool {
+        return lhs.name == rhs.name && lhs.drivingLicenseOrPermitNumber == rhs.drivingLicenseOrPermitNumber && lhs.supervisorRequired == rhs.supervisorRequired && lhs.goal == rhs.goal
+    }
+    
+    func hash(into hasher: inout Hasher) {
+        hasher.combine(name)
+        hasher.combine(drivingLicenseOrPermitNumber)
+        hasher.combine(supervisorRequired)
+        hasher.combine(goal)
+    }
+    
     var name = ""
     var drivingLicenseOrPermitNumber = ""
     var supervisorRequired = true
@@ -33,11 +44,11 @@ class Learner: Identifiable, Codable {
     }
 }
 
-struct Goal: Codable {
+struct Goal: Codable, Hashable {
     var minimumTimePeriodLength: DateComponents?
     var components: [Component]
     
-    struct Component: Codable {
+    struct Component: Codable, Hashable {
         var conditions: [Condition] = Condition.allCases
         var duration: Duration?
         var distance: Measurement<UnitLength>?
