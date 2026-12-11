@@ -8,20 +8,16 @@
 import SwiftUI
 
 struct Dashboard: View {
-    @Binding var currentLearner: Learner?
-    @State var manualChangeLearner = false
+    @Binding var currentLearner: Learner
+    @Binding var userInitiatedSwitchLearner: Bool
     
     private var navigationTitle: String {
-        if let currentLearner {
-            return "\(currentLearner.name)'s Dashboard"
-        } else {
-            return "Dashboard"
-        }
+        return "\(currentLearner.name)'s Dashboard"
     }
     
     var body: some View {
         List {
-            if let currentLearner, let goal = currentLearner.goal {
+            if let goal = currentLearner.goal {
                 Section {
                     DashboardProgressCell(username: currentLearner.name, goal: goal, accruedTime: currentLearner.accruedTime)
                 }
@@ -35,21 +31,20 @@ struct Dashboard: View {
             
             Section {
                 Button("Switch User", image: ImageResource(name: "person.2.front.selected", bundle: .main)) {
-                    manualChangeLearner = true
+                    userInitiatedSwitchLearner = true
                 }
             }
         }
         .navigationTitle(navigationTitle)
-        .sheet(isPresented: Binding(get: { currentLearner == nil || manualChangeLearner}, set: { newValue in manualChangeLearner = newValue })) {
-            LearnerSelectionView(currentLearner: $currentLearner)
-        }
     }
 }
 
 #Preview {
-    @Previewable @State var learner = SampleData.learners.randomElement()
+    @Previewable @State var learner = SampleData.learners.randomElement()!
+    
+    @Previewable @State var userInitiatedSwitchLearner = false
     
     NavigationStack {
-        Dashboard(currentLearner: $learner)
+        Dashboard(currentLearner: $learner, userInitiatedSwitchLearner: $userInitiatedSwitchLearner)
     }
 }

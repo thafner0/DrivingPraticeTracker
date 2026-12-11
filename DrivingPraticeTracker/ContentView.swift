@@ -9,14 +9,20 @@ import SwiftUI
 
 struct ContentView: View {
     @State var currentLearner: Learner?
-    
+    @State var userIntiatedSwitchLearner = false
+
     var body: some View {
         TabView {
             Tab("Dashboard", systemImage: "house.and.flag.fill") {
-                NavigationStack {
-                    Dashboard(currentLearner: $currentLearner)
+                if let currentLearner = Binding($currentLearner) {
+                    NavigationStack {
+                        Dashboard(currentLearner: currentLearner, userInitiatedSwitchLearner: $userIntiatedSwitchLearner)
+                    }
                 }
             }
+        }
+        .sheet(isPresented: Binding(get: { currentLearner == nil || userIntiatedSwitchLearner}, set: { newValue in userIntiatedSwitchLearner = newValue })) {
+            LearnerSelectionView(currentLearner: $currentLearner)
         }
     }
 }
