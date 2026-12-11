@@ -20,6 +20,12 @@ struct ContentView: View {
                     }
                 }
             }
+            
+            Tab("Cars", systemImage: "car.2.fill") {
+                NavigationStack {
+                    CarList()
+                }
+            }
         }
         .sheet(isPresented: Binding(get: { currentLearner == nil || userIntiatedSwitchLearner}, set: { newValue in userIntiatedSwitchLearner = newValue })) {
             LearnerSelectionView(currentLearner: $currentLearner)
