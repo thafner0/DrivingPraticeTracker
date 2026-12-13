@@ -12,7 +12,11 @@ struct CarList: View {
     
     var body: some View {
         List(cars) { car in
-            CarCell(car: car)
+            NavigationLink {
+                CarDetail(car: car)
+            } label: {
+                CarCell(car: car)
+            }
         }
         .navigationTitle("Cars")
     }
