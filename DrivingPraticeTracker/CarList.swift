@@ -13,8 +13,8 @@ struct CarList: View {
     var body: some View {
         List(cars) { car in
             CarCell(car: car)
-                .navigationTitle("Cars")
         }
+        .navigationTitle("Cars")
     }
 }
 
