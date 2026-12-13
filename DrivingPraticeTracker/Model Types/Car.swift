@@ -53,12 +53,12 @@ class Car: Identifiable, Codable {
         self.transmissionType = transmissionType
     }
 
-    enum DistanceUnit: Codable {
+    enum DistanceUnit: Codable, Hashable {
         case miles
         case kilometers
     }
     
-    enum TransmissionType: Codable {
+    enum TransmissionType: Codable, Hashable {
         case manual(clutchPedal: Bool)
         case automatic
     }
