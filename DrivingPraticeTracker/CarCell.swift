@@ -26,11 +26,20 @@ struct CarCell: View {
     }
     
     var body: some View {
-        VStack(alignment: .leading) {
-            Text(car.name)
-            Text(carDescription)
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
+        HStack {
+            VStack(alignment: .leading) {
+                Text(car.name)
+                Text(carDescription)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+            
+            Spacer()
+            
+            if car.transmissionType == .manual(clutchPedal: true) {
+                Image(systemName: "gearshift.layout.sixspeed")
+                    .foregroundStyle(.secondary)
+            }
         }
     }
 }
