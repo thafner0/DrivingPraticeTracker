@@ -51,7 +51,8 @@ enum SampleData {
                 trimLevel: "EX",
                 odometerUnits: .miles,
                 registrationNumber: "SAMPLE-C-001",
-                maximumPassengerCapacity: 5
+                maximumPassengerCapacity: 5,
+                transmissionType: .automatic
             ),
             Car(
                 name: "Practice SUV",
@@ -61,7 +62,8 @@ enum SampleData {
                 trimLevel: "LE",
                 odometerUnits: .miles,
                 registrationNumber: "SAMPLE-C-002",
-                maximumPassengerCapacity: 5
+                maximumPassengerCapacity: 5,
+                transmissionType: .manual(clutchPedal: true)
             )
         ]
 

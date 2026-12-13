@@ -18,6 +18,8 @@ class Car: Identifiable, Codable {
     var odometerUnits: DistanceUnit
     var registrationNumber: String
     
+    var transmissionType: TransmissionType
+    
     var maximumPassengerCapacity: Int?
     var maximumLoadedWeight: Measurement<UnitMass>?
     
@@ -34,7 +36,8 @@ class Car: Identifiable, Codable {
         registrationNumber: String,
         maximumPassengerCapacity: Int? = nil,
         maximumLoadedWeight: Measurement<UnitMass>? = nil,
-        sessions: [Session]? = nil
+        sessions: [Session]? = nil,
+        transmissionType: TransmissionType
     ) {
         self.name = name
         self.isArchived = isArchived
@@ -47,10 +50,16 @@ class Car: Identifiable, Codable {
         self.maximumPassengerCapacity = maximumPassengerCapacity
         self.maximumLoadedWeight = maximumLoadedWeight
         self.sessions = sessions
+        self.transmissionType = transmissionType
     }
 
     enum DistanceUnit: Codable {
         case miles
         case kilometers
+    }
+    
+    enum TransmissionType: Codable {
+        case manual(clutchPedal: Bool)
+        case automatic
     }
 }
