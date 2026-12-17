@@ -29,11 +29,11 @@ struct CarDetail: View {
                 
                 ControlledEditingLabeledContent(label: "Make", contentRequired: true, textContent: $car.make)
                 
-                ControlledEditingLabeledContent(label: "Model", contentRequired: false, textContent: $car.model)
+                ControlledEditingLabeledContent(label: "Model", textContent: $car.model)
                     
-                ControlledEditingLabeledContent(label: "Year", contentRequired: false, value: $car.year, format: yearNumberFormat)
+                ControlledEditingLabeledContent(label: "Year", value: $car.year, format: yearNumberFormat)
                 
-                ControlledEditingLabeledContent(label: "Trim Level", contentRequired: false, textContent: $car.trimLevel)
+                ControlledEditingLabeledContent(label: "Trim Level", textContent: $car.trimLevel)
             }
         }
         .navigationTitle(car.name)
