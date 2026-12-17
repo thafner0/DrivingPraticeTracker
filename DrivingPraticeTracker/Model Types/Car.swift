@@ -53,7 +53,7 @@ class Car: Identifiable, Codable {
         self.transmissionType = transmissionType
     }
 
-    enum DistanceUnit: Codable, Hashable {
+    enum DistanceUnit: String, Codable, Hashable, CaseIterable {
         case miles
         case kilometers
     }

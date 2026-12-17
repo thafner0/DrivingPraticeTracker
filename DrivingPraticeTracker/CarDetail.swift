@@ -34,6 +34,22 @@ struct CarDetail: View {
                 ControlledEditingLabeledContent(label: "Year", value: $car.year, format: yearNumberFormat)
                 
                 ControlledEditingLabeledContent(label: "Trim Level", textContent: $car.trimLevel)
+                
+                ControlledEditingLabeledContent(label: "Registration Number", textContent: $car.registrationNumber)
+            }
+            
+            Section {
+                Picker("Odometer Distance Units", selection: $car.odometerUnits) {
+                    ForEach(Car.DistanceUnit.allCases, id: \.self) { unit in
+                        Text(unit.rawValue)
+                    }
+                }
+            }
+            
+            Section {
+                ControlledEditingLabeledContent(label: "Maximum Passenger Capacity", value: $car.maximumPassengerCapacity, format: .number)
+            } header: {
+                Text("Regulatory Class Information")
             }
         }
         .navigationTitle(car.name)
