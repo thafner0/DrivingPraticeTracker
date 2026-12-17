@@ -63,7 +63,7 @@ enum SampleData {
                 odometerUnits: .miles,
                 registrationNumber: "SAMPLE-C-002",
                 maximumPassengerCapacity: 5,
-                transmissionType: .manual(clutchPedal: true)
+                transmissionType: .manualWithClutch
             )
         ]
 

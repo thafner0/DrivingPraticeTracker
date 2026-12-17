@@ -36,7 +36,7 @@ struct CarCell: View {
             
             Spacer()
             
-            if car.transmissionType == .manual(clutchPedal: true) {
+            if car.transmissionType == .manualWithClutch {
                 Image(systemName: "gearshift.layout.sixspeed")
                     .foregroundStyle(.secondary)
             }

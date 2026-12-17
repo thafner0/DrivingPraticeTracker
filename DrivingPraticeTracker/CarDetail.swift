@@ -47,6 +47,21 @@ struct CarDetail: View {
             }
             
             Section {
+                Picker(selection: $car.transmissionType) {
+                    ForEach(Car.TransmissionType.allCases, id: \.self) { type in
+                        Text(type.description)
+                    }
+                } label: {
+                    EmptyView()
+                }
+                .pickerStyle(.inline)
+            } header: {
+                Text("Transmission Type")
+            } footer: {
+                Text("Manual transmissions that lack a clutch pedal still require the driver to change gears at all times. Automatic transmissions may allow the driver to take partial or complete manual control of gear changes.")
+            }
+            
+            Section {
                 ControlledEditingLabeledContent(label: "Maximum Passenger Capacity", value: $car.maximumPassengerCapacity, format: .number)
             } header: {
                 Text("Regulatory Class Information")

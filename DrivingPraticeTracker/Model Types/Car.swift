@@ -58,8 +58,20 @@ class Car: Identifiable, Codable {
         case kilometers
     }
     
-    enum TransmissionType: Codable, Hashable {
-        case manual(clutchPedal: Bool)
+    enum TransmissionType: CustomStringConvertible, Codable, Hashable, CaseIterable {
+        case manualWithoutClutch
+        case manualWithClutch
         case automatic
+        
+        var description: String {
+            switch self {
+            case .manualWithoutClutch:
+                return "Manual without Clutch Pedal"
+            case .manualWithClutch:
+                return "Manual with Clutch Pedal"
+            case .automatic:
+                return "Automatic"
+            }
+        }
     }
 }
