@@ -60,14 +60,14 @@ private struct ControlledEditingLabeledContent: View {
     }
     
     var body: some View {
-        if !textContent.isEmpty || editMode?.wrappedValue.isEditing == true {
+        if editMode?.wrappedValue.isEditing == true {
             LabeledContent(label) {
-                if editMode?.wrappedValue.isEditing == true {
-                    TextField(label, text: $textContent, prompt: prompt)
-                        .textFieldStyle(.roundedBorder)
-                } else {
-                    Text(textContent)
-                }
+                TextField(label, text: $textContent, prompt: prompt)
+                    .textFieldStyle(.roundedBorder)
+            }
+        } else if !textContent.isEmpty {
+            LabeledContent(label) {
+                Text(textContent)
             }
         }
     }
