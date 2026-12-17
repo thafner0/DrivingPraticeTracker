@@ -31,15 +31,7 @@ struct CarDetail: View {
                 
                 ControlledEditingLabeledContent(label: "Model", contentRequired: false, textContent: $car.model)
                     
-                LabeledContent("Year") {
-                    if editMode?.wrappedValue.isEditing == true {
-                        TextField("Optional", value: $car.year, format: yearNumberFormat)
-                    } else {
-                        if let year = car.year {
-                            Text(year, format: yearNumberFormat)
-                        }
-                    }
-                }
+                ControlledEditingLabeledValue(label: "Year", contentRequired: false, value: $car.year, format: yearNumberFormat)
                 
                 LabeledContent("Trim Level") {
                     EditingOnlyTextField(valueIsRequired: false, text: $car.trimLevel)
@@ -78,6 +70,35 @@ private struct ControlledEditingLabeledContent: View {
                 } else {
                     Text(textContent)
                 }
+            }
+        }
+    }
+}
+
+private struct ControlledEditingLabeledValue<V,F>: View where F: ParseableFormatStyle, F.FormatInput == V, F.FormatOutput == String, V: Equatable {
+    let label: String
+    let contentRequired: Bool
+    @Binding var value: V?
+    let format: F
+    @Environment(\.editMode) var editMode
+    
+    private var prompt: Text {
+        if contentRequired {
+            Text("Required")
+        } else {
+            Text("Optional")
+        }
+    }
+    
+    var body: some View {
+        if editMode?.wrappedValue.isEditing == true {
+            LabeledContent(label) {
+                TextField(label, value: $value, format: format, prompt: prompt)
+                    .textFieldStyle(.roundedBorder)
+            }
+        } else if let value {
+            LabeledContent(label) {
+                Text(value, format: format)
             }
         }
     }
