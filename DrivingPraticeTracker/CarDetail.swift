@@ -37,7 +37,6 @@ struct CarDetail: View {
             }
         }
         .navigationTitle(car.name)
-        .labeledContentStyle(VerticallyStackedLabeledContent())
         .toolbar {
             EditButton()
                 .disabled(car.name.isEmpty || car.make.isEmpty)
@@ -63,7 +62,8 @@ private struct ControlledEditingLabeledContent: View {
         if editMode?.wrappedValue.isEditing == true {
             LabeledContent(label) {
                 TextField(label, text: $textContent, prompt: prompt)
-                    .textFieldStyle(.roundedBorder)
+                    .fixedSize()
+                    .multilineTextAlignment(.trailing)
             }
         } else if !textContent.isEmpty {
             LabeledContent(label) {
