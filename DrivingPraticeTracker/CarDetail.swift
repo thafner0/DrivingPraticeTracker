@@ -31,7 +31,7 @@ struct CarDetail: View {
                 
                 ControlledEditingLabeledContent(label: "Model", contentRequired: false, textContent: $car.model)
                     
-                ControlledEditingLabeledValue(label: "Year", contentRequired: false, value: $car.year, format: yearNumberFormat)
+                ControlledEditingLabeledContent(label: "Year", contentRequired: false, value: $car.year, format: yearNumberFormat)
                 
                 ControlledEditingLabeledContent(label: "Trim Level", contentRequired: false, textContent: $car.trimLevel)
             }
@@ -71,34 +71,35 @@ private struct ControlledEditingLabeledContent: View {
             }
         }
     }
-}
-
-private struct ControlledEditingLabeledValue<V,F>: View where F: ParseableFormatStyle, F.FormatInput == V, F.FormatOutput == String, V: Equatable {
-    let label: String
-    let contentRequired: Bool
-    @Binding var value: V?
-    let format: F
-    @Environment(\.editMode) var editMode
     
-    private var prompt: Text {
-        if contentRequired {
-            Text("Required")
-        } else {
-            Text("Optional")
-        }
+    init(label: String, contentRequired: Bool = false, textContent: Binding<String>) {
+        self.label = label
+        self.contentRequired = contentRequired
+        self._textContent = textContent
     }
     
-    var body: some View {
-        if editMode?.wrappedValue.isEditing == true {
-            LabeledContent(label) {
-                TextField(label, value: $value, format: format, prompt: prompt)
-                    .textFieldStyle(.roundedBorder)
+    init<V: Equatable, F: ParseableFormatStyle>(label: String, contentRequired: Bool = false, value: Binding<V?>, format: F) where F.FormatInput == V, F.FormatOutput == String {
+        self.label = label
+        self.contentRequired = contentRequired
+        
+        self._textContent = Binding(get: {
+            if let binding = Binding(value) {
+                format.format(binding.wrappedValue)
+            } else {
+                ""
             }
-        } else if let value {
-            LabeledContent(label) {
-                Text(value, format: format)
+        }, set: { newValue in
+            do {
+                guard newValue != "" else {
+                    value.wrappedValue = nil
+                    return
+                }
+                let formattedNewValue = try format.parseStrategy.parse(newValue)
+                value.wrappedValue = formattedNewValue
+            } catch {
+                // Log error here
             }
-        }
+        })
     }
 }
 
